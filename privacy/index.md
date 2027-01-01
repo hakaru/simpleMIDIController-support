@@ -37,7 +37,7 @@ MIDI Learn を含むバージョンでは、割り当て先を選ぶと、有効
 ### 5. MyApps と外部サービス
 MyApps は、設定画面の下部から開発者のアプリの紹介動画を見られる機能です。MyApps を開くと、アプリに同梱された一覧を表示します。次の操作をしたときは他社のサービスに接続し、接続先は通信に伴ってIPアドレスを受け取ります。
 
-- **動画の一覧を更新したとき**: 確認画面で同意すると、Google の Firebase Remote Config に接続します。利用統計を許可している場合は、MyApps を開いたときに確認なしで更新します。利用統計をオフにした場合も、アプリを終了するまでは同じ動作が続くことがあります。Firebase は本アプリ用に作成したインストールIDを使用し、国、言語、タイムゾーン、OSのバージョン、アプリの識別子などの情報を受け取ります。その後アプリを終了するまでは、MyApps を開いたときに再び更新を確認することがあります。インストールIDは開発者が削除を依頼するまで Firebase に保持され、依頼後180日以内に Firebase のシステムから削除されます。
+- **動画の一覧を更新したとき**: 確認画面で同意すると、Google の Firebase Remote Config に接続します。利用統計を許可している場合も、更新のたびに確認します。Firebase は本アプリ用に作成したインストールIDを使用し、国、言語、タイムゾーン、OSのバージョン、アプリの識別子などの情報を受け取ります。インストールIDは開発者が削除を依頼するまで Firebase に保持され、依頼後180日以内に Firebase のシステムから削除されます。
 - **動画を再生したとき**: YouTube のプライバシー強化モードで動画を読み込みます。YouTube は再生のリクエストとアプリの識別子を受け取ります。プレーヤーを閉じた後に、Cookie やWebサイトのデータは残りません。
 - **App Store のリンクを開いたとき**: リンクにはキャンペーン名が含まれ、開発者は Apple から集計済みの統計を受け取ります。利用者を特定する情報は含みません。
 
@@ -92,7 +92,7 @@ Turn off Share usage statistics under Settings → Privacy to stop new collectio
 ### 5. MyApps and Third-Party Services
 MyApps, at the bottom of Settings, shows videos about the developer's apps. Opening it displays a list included with the app. The following actions connect to other companies' services, which receive your IP address as part of the connection:
 
-- **Updating the video list**: After you confirm, the app contacts Google's Firebase Remote Config. If you allow usage statistics, opening MyApps updates the list without asking again. After you turn them off, this may continue until you quit the app. Firebase uses an installation ID created for this app and receives information such as your country, language, time zone, OS version and app identifier. Until you quit the app, opening MyApps again may check for another update. Firebase keeps the installation ID until we request its deletion, and then removes it from its systems within 180 days.
+- **Updating the video list**: After you confirm, the app contacts Google's Firebase Remote Config. It asks each time, even if you allow usage statistics. Firebase uses an installation ID created for this app and receives information such as your country, language, time zone, OS version and app identifier. Firebase keeps the installation ID until we request its deletion, and then removes it from its systems within 180 days.
 - **Playing a video**: The video loads from YouTube in its privacy-enhanced mode. YouTube receives the request and the app's identifier. The player does not keep cookies or website data after it closes.
 - **Opening an App Store link**: The link includes a campaign name so that Apple can give us combined statistics. It does not include anything that identifies you.
 
